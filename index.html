@@ -221,7 +221,7 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{tra
 #ph .ray{position:absolute;inset:8px;overflow:hidden;clip-path:inset(0)}#ph .ray svg{position:absolute;left:50%;top:40%;width:150%;translate:-50% -50%;opacity:.95}
 #ph .cl{position:absolute;inset:0 0 10px;clip-path:inset(-120px -40px 0)}#ph img{position:absolute;left:50%;top:-44px;width:92%;height:auto;max-width:390px;translate:-50% 0;filter:drop-shadow(0 5px 5px #1f1a1c77)}
 #ph .bd{position:absolute;left:6px;right:6px;bottom:8px;height:34px;background:var(--bt) 0 0/auto 34px;box-shadow:0 -2px 0 var(--ink)}
-#it{padding:32px 40px 30px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#it{min-height:0;overflow:hidden;padding:32px 40px 30px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 #ihey{--c:#dcbf85;font:500 21px/1 var(--hand);padding:9px 18px 7px;transform:rotate(-3deg)}#iname{--s:min(4.6vw,46px);display:flex;flex-wrap:wrap;gap:4px 14px;outline:0}
 #itx{overflow-y:auto;min-height:0;width:100%;font-size:16.5px}#itx p{font-size:18px;line-height:1.4;margin-bottom:12px}#itx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;margin:0}#itx dt{font-weight:700;color:#b0200f}#itx dd{margin:0}
 #go{--c:var(--red);color:#fbf6ea;font:400 24px/1 var(--cut);padding:17px 28px 18px;margin-top:auto;flex:none;transition:transform .2s}#go:hover{transform:rotate(-1.5deg) scale(1.05)}
@@ -250,8 +250,8 @@ const ME = {
   tagline: "Electrical engineer in the making, machine learning researcher, author of two books. This board is my CV.",
   definition: "(n.) someone who builds circuits, trains models, and writes books.",
   about: {
-    intro: ["I'm a final-year Electrical Engineering student at NUST in Islamabad. I work where AI meets hardware, and I've been writing and publishing alongside it since 2020."],
-    facts: [["Studying","Bachelor of Electrical Engineering, NUST SEECS, graduating June 2027"],["Based in","Islamabad and Rawalpindi, Pakistan"],["Maths","Among Pakistan's top 10 students in the 2023 International Mathematical Olympiad selection"],["Essays","Bronze Award, Queen's Commonwealth Essay Competition, 2023"],["Scholarships","Fully funded, continuously since O-Levels"]]
+    intro: ["I'm a final-year Electrical Engineering student at NUST in Islamabad. My work sits where machine learning meets hardware: I run and evaluate open-weight language models, build computer vision systems, and test chip designs. I've also been writing and publishing since 2020."],
+    facts: [["Studying","Bachelor of Electrical Engineering, NUST SEECS, graduating June 2027"],["Focus","Machine learning, local language models, computer vision, chip verification"],["Languages","English and Urdu"],["Based in","Islamabad and Rawalpindi, Pakistan"],["Maths","Among Pakistan's top 10 students in the 2023 International Mathematical Olympiad selection"],["Essays","Bronze Award, Queen's Commonwealth Essay Competition, 2023"],["Scholarships","Fully funded, continuously since O-Levels"]]
   },
   contact: { intro: ["I welcome messages about research, engineering and publishing."],
     facts: [["Email","fatimaraiha9@gmail.com"]] },
@@ -266,6 +266,8 @@ const ME = {
   projects: [
     {title:"Programs, Not Stimuli", text:"LLM-written stimulus generators with formal pruning, for functional coverage closure.", tech:"Verilator, cocotb, Docker, IC3/PDR", link:"",
      specs:[["Goal","Better chip testing with AI: the language model writes a program that generates tests, instead of writing each test"],["My work","Closed-loop framework, sandboxed program execution, formal proofs and the full comparison study"],["Designs","Stride detector, Ibex RISC-V decoder and Ibex CPU"],["Simulation","Verilator and cocotb"],["Formal","Yosys, ABC and sv2v, with an exhaustive C++ check of the decoder"],["AI and runtime","Qwen3-Coder through Ollama, Python, Docker"],["Finding","AI-written programs covered far more of the hardware than AI-written inputs"]]},
+    {title:"Handwritten maths solver", text:"Reads a phone photo of handwritten maths, recognises each symbol with a CNN and solves it.", tech:"NumPy CNN, OpenCV, SymPy, Gradio", link:"",
+     specs:[["Function","Photo of a handwritten expression in, recognised expression and solution out"],["Model","CNN written from scratch in NumPy: convolution, pooling, dropout, backpropagation and Adam"],["Accuracy","96.4% on 9,711 unseen test images across 26 symbol classes"],["My role","Built the dataset from MNIST, a Kaggle maths symbols set and a decimal point set; filtered noisy samples; balanced every class to 3,000 training images with augmentation; standardised images to 28 by 28"],["Pipeline","OpenCV shadow removal and segmentation, CNN prediction, SymPy solving, Gradio web app"],["Solves","Arithmetic, linear and quadratic equations, simultaneous equations and trigonometry"],["Team","Machine Learning course project, NUST, 2026, group of four"]]},
     {title:"SMARTRAPS", text:"Autonomous, solar-powered AI system for pest monitoring in crops.", tech:"Energy Team Lead, 2021 to 2023", link:"",
      specs:[["Function","Autonomous AI-enabled pest monitoring in the field"],["Power","Solar-powered"],["My role","Energy Team Lead: contributed to design and build, then tested and refined the system in the field"],["Funding","PKR 10M, Higher Education Commission (HEC)"],["Impact","Supported PKR 3.75M per hectare in prevented crop loss"]]},
     {title:"ECG and HRV analysis", text:"Real-time ECG processing: digital filtering, R-peak detection and HRV analysis.", tech:"MATLAB, ESP32", link:"",
@@ -292,7 +294,8 @@ const ME = {
   skills: [
     ["Chip design and verification", ["Vivado","Quartus","ModelSim","Verilator","cocotb","Yosys"]],
     ["Electrical and embedded", ["MATLAB","AutoCAD","ESP32","ATmega328P"]],
-    ["Programming and machine learning", ["Python","PyTorch","C","C++","C#","Assembly"]],
+    ["Machine learning and AI", ["Python","PyTorch","NumPy","scikit-learn","OpenCV","TensorFlow","Ollama","Gradio"]],
+    ["Programming", ["C","C++","C#","Assembly"]],
     ["Systems and environment", ["VMware","Linux","WSL2","Docker","Git","VS Code","Jupyter"]]
   ],
   /* Writing portfolio. Add one entry per piece; leave a blank line between paragraphs.
@@ -313,8 +316,8 @@ const ME = {
   community: [
     {title:"Creative Leadership Conference", ur:"قیادت", icon:"horn", role:"Chair, Outreach Committees", text:"I lead outreach for CLC Global 2026, an international youth leadership conference.", stats:[["300+","delegates"],["15+","countries"],["30+","people on my team"]], more:"I lead six departments that bring in sponsors, speakers and partners, and set the marketing strategy. I also contribute to the conference's discussions on AI policy in Pakistan."},
     {title:"Organization of Education and Development", ur:"تعلیم", icon:"book", role:"Director of Publications", text:"I direct O-Mag, which publishes on women's empowerment, feminist literature and social issues.", stats:[["45+","writers directed"]], more:"I was also on the core team of Rah-e-Baseerat, which brings accessible STEM lessons, literacy and mentorship to underprivileged children across Pakistan, and contributed to the organization's plantation drive."},
-    {title:"TEDxNUST", ur:"خیالات", icon:"star", role:"Contributor", text:"Publications, communications and event content.", more:""},
-    {title:"NUST Science Society", ur:"سائنس", icon:"chip", role:"Contributor", text:"Science communication, publications and student outreach.", more:""},
+    {title:"TEDxNUST", ur:"خیالات", icon:"star", role:"Deputy Director, Publications", text:"Led the publications team, producing written content, communications and event material.", more:""},
+    {title:"NUST Science Society", ur:"سائنس", icon:"chip", role:"Deputy Director, Publications", text:"Led the publications team for science communication and student outreach.", more:""},
     {title:"Aurat Raj Book Club", ur:"عورت راج", icon:"pen", role:"Writer and core member", text:"Newsletters and weekly discussions of feminist literature.", more:"The club reads and discusses the role of women in the modern world and injustices against women in Pakistan."},
     {title:"STEM for Girls, Rawalpindi", ur:"ہنر", icon:"pc", role:"Organiser and team lead", text:"A technology and STEM curriculum taught at an all-girls orphanage.", more:"In 2024 I organised and led an all-female student team that designed and delivered the curriculum."},
     {title:"Al-Khidmat Foundation", ur:"خدمت", icon:"cup", role:"Volunteer", text:"Community outreach, education, welfare and fundraising.", more:""},
